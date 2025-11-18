@@ -20,9 +20,23 @@ public class CharacterMovement : MonoBehaviour
         moveDirection = Input.GetAxis("Horizontal");
     }
 
+    void Flip()
+    {
+        facingRight = !facingRight;
+        transform.Rotate(Vector3.up, 180f, Space.World);
+    }
+
     void FixedUpdate()
     {
         rigidbody.linearVelocity = new Vector2(moveDirection * maxSpeed, rigidbody.linearVelocity.y);
-    }
 
+        if (moveDirection > 0.0f && !facingRight)
+        {
+            Flip();
+        }
+        else if (moveDirection < 0.0f && facingRight)
+        {
+            Flip();
+        }
+    }
 }
